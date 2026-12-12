@@ -82,8 +82,12 @@ jobs:
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: gem/*.gem
-      # trusted publishing: a short-lived key from the workflow's OIDC identity
-      - uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+      # trusted publishing: a short-lived key from the workflow's OIDC identity.
+      # owner is the RubyGems.org account that owns a gem's first release; the
+      # action sends it only when set, so an empty variable changes nothing.
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
       - run: gem push gem/*.gem
 
   release:
